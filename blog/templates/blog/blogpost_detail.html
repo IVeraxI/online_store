@@ -1,0 +1,26 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{{ post.title }} — Блог{% endblock %}
+
+{% block content %}
+<div class="mt-4">
+    <h1 class="mb-3">{{ post.title }}</h1>
+    <p class="text-muted small">
+        Дата создания: {{ post.created_at|date:"d.m.Y H:i" }} &middot; Просмотров: {{ post.views_count }}
+    </p>
+
+    {% if post.preview %}
+    <img src="{{ post.preview.url }}" class="img-fluid rounded shadow-sm mb-4" alt="{{ post.title }}" style="max-height: 400px;">
+    {% endif %}
+
+    <div class="mb-4">
+        <p class="lead">{{ post.content|linebreaks }}</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="{% url 'blog:blogpost_update' post.pk %}" class="btn btn-outline-secondary">Редактировать</a>
+        <a href="{% url 'blog:blogpost_delete' post.pk %}" class="btn btn-outline-danger">Удалить</a>
+        <a href="{% url 'blog:blogpost_list' %}" class="btn btn-outline-primary">&larr; Назад к статьям</a>
+    </div>
+</div>
+{% endblock %}

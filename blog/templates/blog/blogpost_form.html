@@ -1,0 +1,27 @@
+{% extends 'catalog/base.html' %}
+
+{% block title %}{% if object %}Редактировать статью{% else %}Создать статью{% endif %} — Блог{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h4 class="my-0 fw-normal">
+                    {% if object %}Редактировать статью{% else %}Новая статья{% endif %}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                        <a href="{% url 'blog:blogpost_list' %}" class="btn btn-outline-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
