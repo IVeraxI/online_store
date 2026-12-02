@@ -1,17 +1,20 @@
 {% extends 'catalog/base.html' %}
 
-{% block title %}Добавить товар — Skystore{% endblock %}
+{% block title %}{% if object %}Редактировать товар{% else %}Добавить товар{% endif %} — Skystore{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center mt-4">
     <div class="col-md-8 col-lg-6">
         <div class="card shadow-sm">
             <div class="card-header">
-                <h4 class="my-0 fw-normal">Добавить новый товар</h4>
+                <h4 class="my-0 fw-normal">
+                    {% if object %}Редактировать товар{% else %}Добавить новый товар{% endif %}
+                </h4>
             </div>
             <div class="card-body">
                 <form method="post" enctype="multipart/form-data">
                     {% csrf_token %}
+                    {{ form.non_field_errors }}
                     {{ form.as_p }}
                     <div class="d-flex gap-2 mt-3">
                         <button type="submit" class="btn btn-primary">Сохранить</button>

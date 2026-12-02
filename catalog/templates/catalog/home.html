@@ -23,7 +23,11 @@
                 <h5 class="card-title">{{ product.name }}</h5>
                 <h6 class="card-subtitle mb-2 text-primary">{{ product.price }} ₽</h6>
                 <p class="card-text text-muted">{{ product.description|default:"Описание отсутствует"|truncatechars:100 }}</p>
-                <a href="{% url 'catalog:product_detail' product.pk %}" class="btn btn-outline-primary w-100 mt-auto">Подробнее</a>
+                <div class="d-flex gap-2 mt-auto">
+                    <a href="{% url 'catalog:product_detail' product.pk %}" class="btn btn-sm btn-outline-primary flex-grow-1">Подробнее</a>
+                    <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-sm btn-outline-secondary">Изменить</a>
+                    <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                </div>
             </div>
         </div>
     </div>
