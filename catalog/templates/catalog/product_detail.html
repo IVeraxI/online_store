@@ -22,7 +22,11 @@
             <li>Добавлен: {{ product.created_at|date:"d.m.Y H:i" }}</li>
             <li>Обновлен: {{ product.updated_at|date:"d.m.Y H:i" }}</li>
         </ul>
-        <a href="{% url 'catalog:home' %}" class="btn btn-outline-secondary mt-3">&larr; Вернуться в каталог</a>
+        <div class="d-flex gap-2 mt-3">
+            <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-outline-secondary">Редактировать</a>
+            <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-outline-danger">Удалить</a>
+            <a href="{% url 'catalog:home' %}" class="btn btn-outline-primary">&larr; Вернуться в каталог</a>
+        </div>
     </div>
 </div>
 {% endblock %}

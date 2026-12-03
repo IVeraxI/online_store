@@ -6,3 +6,4 @@ env/
 .env
 *.sqlite*
 db.sqlite3
+media/
