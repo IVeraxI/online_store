@@ -2,10 +2,20 @@
     <h5 class="my-0 me-md-auto fw-normal">
         <a class="text-dark text-decoration-none" href="{% url 'catalog:home' %}">Skystore</a>
     </h5>
-    <nav class="my-2 my-md-0">
-        <a class="p-2 btn btn-outline-primary me-2" href="{% url 'catalog:home' %}">Каталог</a>
-        <a class="p-2 btn btn-outline-primary me-2" href="{% url 'blog:blogpost_list' %}">Блог</a>
-        <a class="p-2 btn btn-outline-success me-2" href="{% url 'catalog:product_create' %}">Добавить товар</a>
+    <nav class="my-2 my-md-0 d-flex flex-wrap align-items-center gap-2">
+        <a class="p-2 btn btn-outline-primary" href="{% url 'catalog:home' %}">Каталог</a>
+        <a class="p-2 btn btn-outline-primary" href="{% url 'blog:blogpost_list' %}">Блог</a>
         <a class="p-2 btn btn-outline-primary" href="{% url 'catalog:contacts' %}">Контакты</a>
+        {% if user.is_authenticated %}
+            <a class="p-2 btn btn-outline-success" href="{% url 'catalog:product_create' %}">Добавить товар</a>
+            <a class="p-2 btn btn-outline-secondary" href="{% url 'users:profile' %}">Профиль</a>
+            <form method="post" action="{% url 'users:logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="p-2 btn btn-outline-danger">Выйти</button>
+            </form>
+        {% else %}
+            <a class="p-2 btn btn-outline-success" href="{% url 'users:login' %}">Войти</a>
+            <a class="p-2 btn btn-primary" href="{% url 'users:register' %}">Регистрация</a>
+        {% endif %}
     </nav>
 </header>
