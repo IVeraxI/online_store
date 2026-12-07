@@ -22,7 +22,7 @@
             <span class="badge bg-warning text-dark">Снят с публикации</span>
             {% endif %}
         </div>
-        <p class="badge bg-secondary fs-6 mt-2">{{ product.category.name }}</p>
+        <a href="{% url 'catalog:category_products' product.category.pk %}" class="badge bg-secondary fs-6 mt-2 text-decoration-none">{{ product.category.name }}</a>
         <h3 class="text-primary my-3">{{ product.price }} ₽</h3>
         <p class="lead">{{ product.description|default:"Описание отсутствует" }}</p>
         <ul class="list-unstyled text-muted small mt-4">
