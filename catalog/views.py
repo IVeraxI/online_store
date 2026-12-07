@@ -1,9 +1,10 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
-from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
+from django.utils.decorators import method_decorator
 from django.views import View
+from django.views.decorators.cache import cache_page
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -14,7 +15,8 @@ from django.views.generic import (
 )
 
 from catalog.forms import ProductForm
-from catalog.models import Product
+from catalog.models import Category, Product
+from catalog.services import get_products_by_category, get_products_from_cache
 
 
 class ProductListView(ListView):
@@ -23,15 +25,29 @@ class ProductListView(ListView):
     context_object_name = "products"
 
     def get_queryset(self):
-        queryset = super().get_queryset()
         user = self.request.user
-        if user.is_authenticated:
-            if user.has_perm("catalog.can_unpublish_product"):
-                return queryset
-            return queryset.filter(Q(is_published=True) | Q(owner=user))
-        return queryset.filter(is_published=True)
+        if user.is_authenticated and user.has_perm("catalog.can_unpublish_product"):
+            return Product.objects.all()
+        return get_products_from_cache()
 
 
+class CategoryProductsListView(ListView):
+    model = Product
+    template_name = "catalog/category_products.html"
+    context_object_name = "products"
+
+    def get_queryset(self):
+        category_id = self.kwargs.get("pk")
+        self.category = get_object_or_404(Category, pk=category_id)
+        return get_products_by_category(category_id)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["category"] = self.category
+        return context
+
+
+@method_decorator(cache_page(60 * 15), name="dispatch")
 class ProductDetailView(LoginRequiredMixin, DetailView):
     model = Product
     template_name = "catalog/product_detail.html"
